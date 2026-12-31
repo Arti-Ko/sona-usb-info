@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --ink: #17171a;
+  --muted: #56565e;
+  --line: #e4e4e8;
+  --panel: #f6f6f8;
+  --red: #df383f;
+  font: 100%/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box }
+body { margin: auto; width: min(1100px, 90%) }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .24em; overflow-wrap: anywhere }
+a:hover { text-decoration-color: var(--red) }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+header, footer, .brand { display: flex; align-items: center }
+header, footer { padding: 28px 0; gap: 20px; color: var(--muted); font-size: .94rem }
+header { border-bottom: 1px solid var(--line); justify-content: space-between }
+.brand { color: var(--ink); font-size: 1.25rem; letter-spacing: -.05em; font-weight: 650; gap: 11px; text-decoration: none }
+footer { margin-top: 54px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-bottom: 48px }
+footer span { margin-right: auto }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(2.4rem, 6.6vw, 4.9rem); font-weight: 600; letter-spacing: -.06em; line-height: 1.06; text-wrap: balance }
+h2 { font-size: 1.26rem; font-weight: 620; line-height: 1.26; letter-spacing: -.035em }
+p { color: var(--muted); margin-top: .8rem }
+.hero { display: grid; align-items: center; grid-template-columns: 1.5fr 1fr; gap: 6%; padding: 72px 0 }
+.hero p { max-width: 32em; margin-top: 24px; font-size: clamp(1.05rem, 1.6vw, 1.24rem) }
+.dial { position: relative; display: grid; width: min(100%, 324px); aspect-ratio: 1; justify-self: center; justify-items: center; align-content: center; font-size: clamp(2rem, 4.5vw, 3.5rem); font-variant-numeric: tabular-nums; letter-spacing: -.045em; font-weight: 300; line-height: 1.2 }
+.dial svg { position: absolute; inset: 0; width: 100%; fill: none; stroke: var(--line); stroke-width: 5 }
+.dial circle + circle { stroke: var(--ink); stroke-linecap: round }
+.dial small { margin-top: 6px; font-size: .88rem; font-weight: 450; letter-spacing: 0; color: var(--muted) }
+.dial small::before { content: ""; display: inline-block; vertical-align: .1em; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-right: 7px }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; padding: 40px 0 48px; border-top: 1px solid var(--line) }
+.drive { padding: clamp(22px, 4vw, 44px); border-radius: 30px; background: var(--panel) }
+.drive p { max-width: 83ch }
+.drive a { display: inline-block; margin-top: 18px; font-weight: 550 }
+article { margin: 60px auto; max-width: 740px; font-size: 1.06rem }
+article h1 { font-size: clamp(1.7rem, 5vw, 3.4rem); hyphens: auto; overflow-wrap: anywhere }
+article h2 { margin-top: 2em }
+article a { color: var(--ink) }
+@media (max-width: 750px) {
+  header { gap: 8px; padding: 20px 0; font-size: .8rem }
+  .brand { font-size: 1.08rem; gap: 8px }
+  .brand img { width: 32px; height: 32px }
+  .hero { display: flex; flex-direction: column; padding: 42px 0; gap: 32px }
+  .dial { width: min(64vw, 240px); font-size: min(10vw, 2.45rem) }
+  .steps { grid-template-columns: 1fr; gap: 26px; padding: 30px 0 }
+  footer { margin-top: 32px; flex-direction: column; align-items: flex-start; gap: 12px }
+  article { margin: 40px auto }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #f6f6f6; --muted: #b6b6bd; --line: #303035; --bg: #000; --panel: #151518 }
+  .brand img { filter: invert(1) }
+}
